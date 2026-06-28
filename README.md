@@ -2,7 +2,7 @@
 
 > ⚠️ **此仓库已归档，只读。**  
 > V2.0 使用纯 Java 技术栈全面重写，移除 Rasa 依赖，新增 SLA 监控、满意度评价、企业级管理后台等功能。  
-> 👉 请访问 [EICS V2.0](https://github.com/yourname/eics) 获取最新版本。
+> 👉 请访问 [EICS V2.0](https://github.com/xbchenf/eics) 获取最新版本。
 
 企业一体化智能客服系统，基于 **SpringBoot 3.3 + SpringAI + Rasa 3.6 + Milvus + Vue 3** 搭建的私有化智能客服平台。
 
