@@ -1,0 +1,38 @@
+# ============================================================================
+# EICS .gitignore
+# ============================================================================
+
+# --- 环境变量（含敏感信息） ---
+docker/.env
+
+# --- Java ---
+eics-server/target/
+*.class
+*.jar
+*.war
+*.log
+
+# --- Node ---
+eics-web/node_modules/
+eics-web/dist/
+
+# --- Python / Rasa ---
+eics-rasa/__pycache__/
+eics-rasa/*.pyc
+eics-rasa/models/
+eics-rasa/events.db
+*.egg-info/
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- 本地数据 ---
+data/

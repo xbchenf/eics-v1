@@ -1,0 +1,30 @@
+# ============================================================================
+# Rasa 3.x NLU + Core 配置 — 轻量离线中文对话
+# ============================================================================
+recipe: default.v1
+language: zh
+
+pipeline:
+- name: JiebaTokenizer
+- name: RegexFeaturizer
+- name: LexicalSyntacticFeaturizer
+- name: CountVectorsFeaturizer
+- name: CountVectorsFeaturizer
+  analyzer: char_wb
+  min_ngram: 1
+  max_ngram: 4
+- name: DIETClassifier
+  epochs: 100
+  constrain_similarities: true
+- name: EntitySynonymMapper
+- name: ResponseSelector
+  epochs: 100
+
+policies:
+- name: MemoizationPolicy
+  max_history: 5
+- name: RulePolicy
+- name: TEDPolicy
+  max_history: 5
+  epochs: 50
+assistant_id: 20260625-004934-resultant-neuron

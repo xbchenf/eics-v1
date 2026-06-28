@@ -1,0 +1,4 @@
+# EICS Rasa 对话引擎依赖 — Rasa 3.6.x LTS
+rasa==3.6.20
+rasa-sdk==3.6.2
+jieba==0.42.1

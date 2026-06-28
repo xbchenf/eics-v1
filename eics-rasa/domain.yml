@@ -1,0 +1,103 @@
+version: "3.1"
+
+intents:
+  - greet
+  - faq_ask
+  - service_repair
+  - it_ticket
+  - request_human
+  - bot_challenge
+
+entities:
+  - phone
+  - device_id
+  - fault_description
+  - issue_type
+  - product_name
+  - product
+  - query
+  - fault
+  - action
+  - request
+  - item
+  - target
+  - sentiment
+
+slots:
+  phone:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: phone
+  device_id:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: device_id
+  fault_description:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: fault_description
+  issue_type:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: issue_type
+
+responses:
+  utter_greet:
+    - text: "您好！我是 EICS 智能助手，可以帮您解答产品问题、提交报修工单。请问有什么可以帮您？"
+
+  utter_faq_fallback:
+    - text: "抱歉，我没有在知识库中找到相关答案。正在为您转接人工坐席，请稍候..."
+
+  utter_ask_phone:
+    - text: "请输入您的手机号，方便我们联系您："
+
+  utter_ask_fault_description:
+    - text: "请描述一下您遇到的具体故障现象："
+
+  utter_ask_issue_type:
+    - text: "请选择问题类型："
+      buttons:
+        - title: "硬件故障"
+          payload: "硬件故障"
+        - title: "软件问题"
+          payload: "软件问题"
+        - title: "网络问题"
+          payload: "网络问题"
+        - title: "权限申请"
+          payload: "权限申请"
+        - title: "其他"
+          payload: "其他"
+
+  utter_invalid_phone:
+    - text: "手机号格式不正确，请输入11位中国大陆手机号（如 13812345678）："
+
+  utter_order_created:
+    - text: "您的工单已提交成功！工单编号：{order_id}，我们的工作人员会尽快处理。"
+
+  utter_transfer_human:
+    - text: "正在为您转接人工坐席，请稍候..."
+
+  utter_goodbye:
+    - text: "感谢您的咨询，再见！"
+
+actions:
+  - validate_ticket_form
+  - action_search_knowledge
+  - action_create_order
+  - action_transfer_human
+  - action_default_fallback
+
+forms:
+  ticket_form:
+    required_slots:
+      - phone
+      - issue_type
+      - fault_description
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: false

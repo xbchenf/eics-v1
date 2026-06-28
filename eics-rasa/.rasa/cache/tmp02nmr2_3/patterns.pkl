@@ -1,0 +1,14 @@
+[
+  {
+    "name": "device_id",
+    "pattern": "\\b[A-Z]{2,4}-\\d{4,6}(-\\d{3,4})?\\b"
+  },
+  {
+    "name": "phone",
+    "pattern": "\\b1[3-9]\\d{9}\\b"
+  },
+  {
+    "name": "issue_type",
+    "pattern": "(\\b硬件故障\\b|\\b软件问题\\b|\\b网络问题\\b|\\b权限申请\\b|\\b其他\\b)"
+  }
+]

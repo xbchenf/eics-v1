@@ -1,0 +1,22 @@
+# ============================================================================
+# Rasa endpoints 配置
+# ============================================================================
+
+# 自定义 Action 服务地址（同容器内运行，固定 localhost:5055）
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+# 会话持久化 — Redis
+# 环境变量 REDIS_HOST / REDIS_PORT / REDIS_PASSWORD 由 docker-compose 或 start.sh 注入
+tracker_store:
+  type: redis
+  url: ${REDIS_HOST}
+  port: ${REDIS_PORT}
+  db: 1
+  password: ${REDIS_PASSWORD}
+
+# 事件队列
+event_broker:
+  type: sql
+  dialect: sqlite
+  db: events.db
